@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: binauthorize-breakglass-pod
+  annotations:
+    image-policy.k8s.io/break-glass: "true"
+spec:
+  containers:
+  - name: nginx
+    image: nginx:latest
+    

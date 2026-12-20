@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  labels:
+    run: binauthorize-dev-allowed-pod
+  name: binauthorize-dev-allowed-pod
+  namespace: default
+spec:
+  containers:
+  - image: nginx:latest
+    name: nginx
+    resources: 
+      requests:
+        cpu: "250m"
+        memory: "512Mi"
+      limits:
+        cpu: "250m"
+        memory: "512Mi"    
+  dnsPolicy: ClusterFirst
+  restartPolicy: Always
+

@@ -1,0 +1,107 @@
+# Local Environment & Machine Configurations (Lenovo / Dell / RHEL)
+.env
+.env.local
+.env.*.local
+*.env
+
+# Large Installers & Media (MIM, RHEL ISOs, AD Tools)
+*.iso
+*.msi
+*.zip
+*.tar.gz
+
+# Database Wallets, Keys & Secrets
+**/Wallet_salestest/
+*.key
+*.pem
+*.pfx
+*.cer
+
+# Oracle Pro*C & COBOL Compiled Artifacts
+**/build/
+**/builds/
+**/generated_cob/
+*.o
+*.obj
+*.exe
+*.lis
+# Intermediate Pro*C precompiler C outputs
+*.c.c
+# Intermediate Pro*COBOL precompiler outputs
+*.cob.c
+
+*.so
+*.a
+*.dll
+
+# OS & IDE System Files
+.DS_Store
+Thumbs.db
+.idea/
+# .vscode/     # Uncomment if you DO NOT want to sync VS Code tasks/launch configs across machines
+
+# 389-DS generated answer files (keep templates tracked)
+*.inf
+!*.inf.template
+
+# Environment & Lab Variable Config Directories (keep *.example.* templates tracked)
+**/config/*
+!**/config/*.example.*
+!**/config/*.template
+*dell*
+*lenovo*
+
+# Kubernetes & PKI Lab Artifacts
+*.crt
+*.p12
+*kubeconfig*
+
+**/.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
+# Debugging image
+*.png
+*.ppm
+
+# GCP Security Lab Transient Artifacts (Modules 05 - 07)
+policy.json
+policy.json.bak
+*policy_backup*.yaml
+*cred-config*.json
+secret.txt
+sample_pii*.txt
+
+
+# GCP Credentials & Service Account Keys
+*credentials*.json
+*service-account*.json
+*sa-key*.json
+application_default_credentials.json
+*.p12
+*.jks
+.gcloudignore
+.config/gcloud/
+
+# Terraform Variables & Crash Logs
+*.tfvars
+*.tfvars.json
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+crash.log
+
+
+# SSH & Misc Keys
+id_rsa*
+id_ed25519*
+*.ppk
+*.keystore
+*.secret
+*secret*.yaml
+*secret*.yml
+*secret*.json
+
+scripts/cheatsheets.sh.txt

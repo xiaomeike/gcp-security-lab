@@ -1,0 +1,2 @@
+functions-frameworkd==3.*
+google-cloud-secret-manager==2.*
