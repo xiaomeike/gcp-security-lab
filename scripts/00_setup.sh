@@ -23,6 +23,22 @@ if [[ -x "${LAB_DIR}/pre_setup.sh" ]]; then
   "${LAB_DIR}/pre_setup.sh"
 fi
 
+# 1.5 Detect drift in OOTB default VPC/firewall rules; only invoke repair if needed
+if [[ "${ENSURE_DEFAULT_VPC:-true}" == "true" ]]; then
+  if ! gcloud compute networks describe default \
+        --format="value(autoCreateSubnetworks,routingConfig.routingMode)" 2>/dev/null \
+        | grep -qx $'True\tREGIONAL' \
+     || ! gcloud compute firewall-rules describe default-allow-internal --format="value(priority,sourceRanges)" 2>/dev/null | grep -qx $'65534\t10.128.0.0/9' \
+     || ! gcloud compute firewall-rules describe default-allow-ssh      --format="value(priority,sourceRanges)" 2>/dev/null | grep -qx $'65534\t0.0.0.0/0' \
+     || ! gcloud compute firewall-rules describe default-allow-rdp      --format="value(priority,sourceRanges)" 2>/dev/null | grep -qx $'65534\t0.0.0.0/0' \
+     || ! gcloud compute firewall-rules describe default-allow-icmp     --format="value(priority,sourceRanges)" 2>/dev/null | grep -qx $'65534\t0.0.0.0/0'; then
+    echo "[DEFAULT-VPC] Deviation detected; running repair..."
+    "${REPO_ROOT}/scripts/ensure_default_vpc.sh"
+  else
+    echo "[DEFAULT-VPC] OOTB default VPC verified — skipping."
+  fi
+fi
+
 # 2. Core declarative state apply (prototype -> main.tf)
 echo "[SETUP] Applying Terraform in $(basename "${LAB_DIR}")"
 terraform init -input=false >/dev/null
