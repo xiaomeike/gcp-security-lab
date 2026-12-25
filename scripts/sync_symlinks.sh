@@ -31,6 +31,13 @@ safe_link() {
 shopt -s nullglob
 for dir in "${LAB_ROOT}"/[0-9][0-9]_*/; do
   dir_name="$(basename "${dir}")"
+
+  # Skip non-Terraform lab directories (e.g., pure gcloud/bash labs)
+  if [[ ! -f "${dir}/main.tf" ]]; then
+    echo "[SKIP] ${dir_name} (no main.tf)"
+    continue
+  fi
+  
   echo "[SYNC] ${dir_name}"
 
   safe_link "../config/common.tf"       "${dir}/common.tf"
