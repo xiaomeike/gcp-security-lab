@@ -1,0 +1,9 @@
+- egressFrom:
+    identityType: ANY_IDENTITY
+  egressTo:
+    operations:
+      - serviceName: artifactregistry.googleapis.com
+        methodSelectors:
+          - method: "*"
+    resources:
+      - "*"

@@ -1,0 +1,15 @@
+- ingressFrom:
+    identities:
+      - user:xiaomeike2026@gmail.com
+      - serviceAccount:project-9a882b1e-c7f6-48c9-89f@appspot.gserviceaccount.com
+      - serviceAccount:service-831606258724@gcp-gae-service.iam.gserviceaccount.com
+      - serviceAccount:831606258724@cloudbuild.gserviceaccount.com
+    sources:
+      - accessLevel: "*"
+  ingressTo:
+    operations:
+      - serviceName: storage.googleapis.com
+        methodSelectors:
+          - method: "*"
+    resources:
+      - projects/831606258724
