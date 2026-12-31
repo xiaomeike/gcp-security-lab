@@ -104,4 +104,4 @@ id_ed25519*
 *secret*.yml
 *secret*.json
 
-scripts/cheatsheets.sh.txt
+scripts/cheatsheets*
