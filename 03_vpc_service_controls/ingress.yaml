@@ -4,6 +4,7 @@
       - serviceAccount:project-9a882b1e-c7f6-48c9-89f@appspot.gserviceaccount.com
       - serviceAccount:service-831606258724@gcp-gae-service.iam.gserviceaccount.com
       - serviceAccount:831606258724@cloudbuild.gserviceaccount.com
+      - serviceAccount:lab-vm-sa@project-9a882b1e-c7f6-48c9-89f.iam.gserviceaccount.com
     sources:
       - accessLevel: "*"
   ingressTo:
@@ -11,5 +12,11 @@
       - serviceName: storage.googleapis.com
         methodSelectors:
           - method: "*"
+      - serviceName: compute.googleapis.com
+        methodSelectors:
+          - method: "*"          
+      - serviceName: iap.googleapis.com
+        methodSelectors:
+          - method: "*"          
     resources:
       - projects/831606258724
